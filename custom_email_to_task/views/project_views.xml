@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_custom_email_form" model="ir.ui.view">
+        <field name="name">project.project.form.inherit.email</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Email Settings" name="email_settings">
+                    <group>
+                        <field name="enable_customer_email_tasks"/>
+                        <field name="filtered_words" placeholder="Enter comma-separated words"/>
+                        <field name="main_project_id"
+                        column_invisible="enable_customer_email_tasks==False"
+                        domain="[('id', '!=', active_id)]"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo> 
